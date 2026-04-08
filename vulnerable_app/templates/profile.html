@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Profile — Cookie Carnival</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      <span class="terminal-title">cookie-carnival ~ /profile</span>
+    </div>
+    <div class="terminal-body">
+
+      <h1 class="title">Profile<span class="cursor"></span></h1>
+      <p class="subtitle">What the server decoded from your cookie.</p>
+
+      <div class="card">
+        <div class="profile-row">
+          <span class="key">User</span>
+          <span class="val">{{ username|safe }}</span>
+        </div>
+        <div class="profile-row">
+          <span class="key">Role</span>
+          <span class="val">
+            {% if role == 'admin' %}
+              <span class="badge admin">ADMIN</span>
+            {% else %}
+              <span class="badge user">{{ role }}</span>
+            {% endif %}
+          </span>
+        </div>
+      </div>
+
+      <p class="section-label">Raw session cookie</p>
+      <div class="code-block">{{ raw_cookie or '(no cookie set)' }}</div>
+      <p class="hint">Run <code>document.cookie</code> in browser console — it prints the same value because <code>HttpOnly</code> is missing.</p>
+
+      <div style="margin-top:1.4rem;">
+        <p class="section-label">Cookie forging — escalate your role</p>
+        <div class="btn-row">
+          <a class="btn danger" href="/change_role?role=admin">[ Forge → admin ]</a>
+          <a class="btn" href="/change_role?role=user">[ Revert → user ]</a>
+        </div>
+        <p class="hint" style="margin-top:.7rem;">
+          Or do it with curl:<br>
+          <code>curl -s http://127.0.0.1:5000/change_role?role=admin \</code><br>
+          <code>&nbsp;&nbsp;--cookie "session=user=Shrihari;role=user" -L</code>
+        </p>
+      </div>
+
+      <a class="back" href="/">← home</a>
+
+    </div>
+  </div>
+</div>
+<script>
+  console.log('%c[Cookie Carnival] document.cookie =', 'color:#00ff88;font-weight:bold', document.cookie);
+</script>
+</body>
+</html>

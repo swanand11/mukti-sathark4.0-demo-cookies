@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Login — Cookie Carnival</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      <span class="terminal-title">cookie-carnival ~ /login</span>
+    </div>
+    <div class="terminal-body">
+
+      <h1 class="title">Auth<span class="cursor"></span></h1>
+      <p class="subtitle">Credentials: <code>Shrihari / haripw</code> &nbsp;·&nbsp; <code>Sandhesh / sandheshpw</code> &nbsp;·&nbsp; <code>admin / admin123</code></p>
+
+      {% if error %}
+        <div class="alert error">✗ {{ error }}</div>
+      {% endif %}
+
+      <form method="post" action=" http://127.0.0.1:5000/login">
+        <div class="field">
+          <label>Username</label>
+          <input name="username" placeholder="e.g.  ' OR 1=1 --" autocomplete="off">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input name="password" type="password" placeholder="anything works with SQLi 😈">
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="submit">[ Sign In ]</button>
+          <a class="btn danger" href="/" >[ Cancel ]</a>
+        </div>
+      </form>
+
+      {% if sqli_query %}
+      <div style="margin-top:1.4rem;">
+        <p class="section-label">⚠ Raw SQL sent to database</p>
+        <div class="code-block">{{ sqli_query }}</div>
+      {% endif %}
+
+      <a class="back" href="/">← back</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

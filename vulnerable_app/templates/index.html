@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cookie Carnival — Insecure Edition</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      <span class="terminal-title">cookie-carnival ~ demo</span>
+    </div>
+    <div class="terminal-body">
+
+      <h1 class="title">🍪 Cookie Carnival<span class="cursor"></span></h1>
+      <p class="subtitle">Where your session data is <em>absolutely</em> not safe — by design.</p>
+
+      <p class="section-label">Vulnerabilities live here</p>
+      <ul class="vuln-list">
+        <li><span>✗</span> Plaintext cookie value — user &amp; role readable in plain text</li>
+        <li><span>✗</span> No <code>HttpOnly</code> — JS can read <code>document.cookie</code></li>
+        <li><span>✗</span> No <code>Secure</code> flag — cookie sent over HTTP</li>
+        <li><span>✗</span> No <code>SameSite</code> — CSRF possible</li>
+        <li><span>✗</span> SQL Injection on <code>/login</code> and <code>/api/search</code></li>
+        <li><span>✗</span> No rate limiting on <code>/api/search</code></li>
+        <li><span>✗</span> Unauthenticated admin endpoint at <code>/api/admin/users</code></li>
+        <li><span>✗</span> Secrets hardcoded in <code>.env</code> (public repo)</li>
+      </ul>
+
+      <div class="btn-row">
+        <a class="btn" href="http://127.0.0.1:5000/login">[ Login ]</a>
+        <a class="btn" href=" http://127.0.0.1:5000/profile">[ Profile ]</a>
+        <a class="btn amber" href=" http://127.0.0.1:5000/api/search?q=">[ /api/search ]</a>
+        <a class="btn danger" href=" http://127.0.0.1:5000/api/admin/users">[ /api/admin/users ]</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>
